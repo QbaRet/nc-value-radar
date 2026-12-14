@@ -39,7 +39,10 @@ Package `src/nc_value_radar/`, one subpackage per pipeline step:
 announcement-derived features. Settings live in `config.py`.
 
 Target runtime: Cloud Run Jobs triggered by Cloud Scheduler, data in BigQuery/GCS, infra in
-Terraform under `infra/` (not yet created). GitHub Actions does CI/CD and authenticates to GCP via
+Terraform under `infra/`. `infra/bootstrap` is applied manually from a laptop (state bucket, APIs,
+WIF pool, `github-deployer` service account and its roles); everything else will live in a separate
+module applied by GitHub Actions. New GCP services need their API and deployer role added in
+bootstrap first. GitHub Actions does CI/CD and authenticates to GCP via
 Workload Identity Federation only; no service-account keys anywhere.
 
 ## Rules that matter for correctness
